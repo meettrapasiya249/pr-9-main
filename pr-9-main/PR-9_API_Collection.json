@@ -1,0 +1,512 @@
+{
+    "info": {
+        "_postman_id": "a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p5",
+        "name": "PR-9 Backend API Collection",
+        "description": "Full API collection for PR-9 Backend including Admin, Manager, and Employee modules with example responses.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Admin",
+            "item": [
+                {
+                    "name": "Auth",
+                    "item": [
+                        {
+                            "name": "Register Admin",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "firstname",
+                                            "value": "Admin",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "lastname",
+                                            "value": "User",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "email",
+                                            "value": "admin@test.com",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "password",
+                                            "value": "123456",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "gender",
+                                            "value": "male",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "profileImage",
+                                            "type": "file",
+                                            "src": ""
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/admin/register",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "register"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "Created",
+                                    "code": 201,
+                                    "body": "{\n    \"message\": \"Admin Register Success\"\n}"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Login Admin",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "urlencoded",
+                                    "urlencoded": [
+                                        {
+                                            "key": "email",
+                                            "value": "admin@test.com",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "password",
+                                            "value": "123456",
+                                            "type": "text"
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/admin/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "login"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"message\": \"Admin Login Success\",\n    \"adminToken\": \"your_jwt_token_here\"\n}"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Logout Admin",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/admin/logout",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "logout"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"success\": true,\n    \"message\": \"Admin Logout Success\"\n}"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Profile",
+                    "item": [
+                        {
+                            "name": "Admin Profile",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{admin_token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/admin/profile",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "profile"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"message\": \"Profile Success\",\n    \"data\": {\n        \"_id\": \"admin_id\",\n        \"firstname\": \"Admin\",\n        \"lastname\": \"User\",\n        \"email\": \"admin@test.com\",\n        \"gender\": \"male\",\n        \"profileImage\": \"/uploads/profile.jpg\"\n    }\n}"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Update Admin Profile",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{admin_token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "firstname",
+                                            "value": "Admin Updated",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "lastname",
+                                            "value": "User",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "gender",
+                                            "value": "male",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "profileImage",
+                                            "type": "file",
+                                            "src": ""
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/admin/update-profile",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "update-profile"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"message\": \"Profile Update Success\",\n    \"data\": {\n        \"_id\": \"admin_id\",\n        \"firstname\": \"Admin Updated\",\n        \"lastname\": \"User\",\n        \"email\": \"admin@test.com\",\n        \"gender\": \"male\",\n        \"profileImage\": \"/uploads/updated_profile.jpg\"\n    }\n}"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Manager Management",
+                    "item": [
+                        {
+                            "name": "Add Manager",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{admin_token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "formdata",
+                                    "formdata": [
+                                        {
+                                            "key": "firstname",
+                                            "value": "New",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "lastname",
+                                            "value": "Manager",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "email",
+                                            "value": "newmanager@test.com",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "gender",
+                                            "value": "male",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "profileImage",
+                                            "type": "file",
+                                            "src": ""
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/admin/add-manager",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "add-manager"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "Created",
+                                    "code": 201,
+                                    "body": "{\n    \"message\": \"Manager Register Success\"\n}"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "View Managers",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{admin_token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/admin/view-manager",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "view-manager"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"message\": \"View All Manager Success\",\n    \"data\": [\n        {\n            \"_id\": \"manager_id\",\n            \"firstname\": \"Manager\",\n            \"lastname\": \"User\",\n            \"email\": \"manager@test.com\",\n            \"isActive\": true\n        }\n    ]\n}"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Delete Manager",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{admin_token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/admin/delete-manager/:id",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "admin",
+                                        "delete-manager",
+                                        ":id"
+                                    ],
+                                    "variable": [
+                                        {
+                                            "key": "id",
+                                            "value": "manager_id_here"
+                                        }
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"message\": \"Manager Delete Success\"\n}"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Manager",
+            "item": [
+                {
+                    "name": "Auth",
+                    "item": [
+                        {
+                            "name": "Login Manager",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "urlencoded",
+                                    "urlencoded": [
+                                        {
+                                            "key": "email",
+                                            "value": "manager@test.com",
+                                            "type": "text"
+                                        },
+                                        {
+                                            "key": "password",
+                                            "value": "123456",
+                                            "type": "text"
+                                        }
+                                    ]
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/manager/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "manager",
+                                        "login"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"message\": \"Manager Login Success\",\n    \"managerToken\": \"your_jwt_token_here\"\n}"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Employee Management",
+                    "item": [
+                        {
+                            "name": "View Employees",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Authorization",
+                                        "value": "Bearer {{manager_token}}",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/manager/view-employee",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "manager",
+                                        "view-employee"
+                                    ]
+                                }
+                            },
+                            "response": [
+                                {
+                                    "name": "Success",
+                                    "status": "OK",
+                                    "code": 200,
+                                    "body": "{\n    \"message\": \"View All Employee Success\",\n    \"data\": [\n        {\n            \"_id\": \"employee_id\",\n            \"firstname\": \"Employee\",\n            \"lastname\": \"User\",\n            \"email\": \"employee@test.com\"\n        }\n    ]\n}"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Employee",
+            "item": [
+                {
+                    "name": "My Manager",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{employee_token}}",
+                                "type": "text"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/employee/my-manager",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "employee",
+                                "my-manager"
+                            ]
+                        }
+                    },
+                    "response": [
+                        {
+                            "name": "Success",
+                            "status": "OK",
+                            "code": 200,
+                            "body": "{\n    \"message\": \"Get Manager Data Success\",\n    \"data\": {\n        \"_id\": \"manager_id\",\n        \"firstname\": \"Manager\",\n        \"lastname\": \"User\",\n        \"email\": \"manager@test.com\"\n    }\n}"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:9005"
+        },
+        {
+            "key": "admin_token",
+            "value": ""
+        },
+        {
+            "key": "manager_token",
+            "value": ""
+        },
+        {
+            "key": "employee_token",
+            "value": ""
+        }
+    ]
+}
